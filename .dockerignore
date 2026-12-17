@@ -1,0 +1,26 @@
+# 这些进镜像没用，尤其是密钥
+.env
+text.py
+*.md
+*.png
+venv/
+.venv/
+__pycache__/
+*.pyc
+guard*.py
+cache_test.py
+rag_eval.py
+chunk_test.py
+k_test.py
+rephrase_test.py
+rerank_test.py
+embed_compare.py
+lock_demo.py
+mini_lock*.py
+idempotent_demo.py
+worker_demo.py
+reaper_demo.py
+queue_demo.py
+check_env.py
+test.py
+agent.py

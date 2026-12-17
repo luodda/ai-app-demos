@@ -1,0 +1,6 @@
+﻿.env
+text.py
+__pycache__/
+*.pyc
+.venv/
+*.db

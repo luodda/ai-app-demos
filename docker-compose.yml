@@ -1,0 +1,27 @@
+# 一条命令起服务：docker compose up
+# 密钥不写在这里，放在同目录的 .env 文件里（.env 已进 .gitignore 和 .dockerignore）
+
+services:
+  chat:
+    build: .
+    container_name: kefu-demo
+    ports:
+      - "8000:8000"
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL}
+      OPENAI_MODEL: ${OPENAI_MODEL}
+      FASTEMBED_CACHE_PATH: /root/.cache/fastembed
+      HF_ENDPOINT: https://hf-mirror.com
+    volumes:
+      # 向量模型缓存挂出来：重建容器不用重新下 90MB
+      - fastembed_cache:/root/.cache/fastembed
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  fastembed_cache:
